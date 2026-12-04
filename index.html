@@ -1,11 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ajhelloworld</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arianne Joy Tingson | UI/UX Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+
+  <header class="nav">
+    <a href="#home" class="logo">AJT</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+    <nav id="menu">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <p>Hi, I'm</p>
+      <h1>Arianne Joy Tingson</h1>
+      <h2>I design <span id="role">interfaces</span></h2>
+      <a href="#projects" class="btn">See my work</a>
+    </div>
+    <div class="hero-photo">
+      <div class="blob"></div>
+      <img src="arianne.png" alt="Arianne Joy Tingson sitting on a chair">
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <h2>About me</h2>
+    <p>
+      I'm a Bachelor of Information Technology student at the University of St. La Salle
+      in Bacolod City. I love turning ideas into clean, easy-to-use screens, from first
+      sketch in Figma to working code.
+    </p>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills" id="skills">
+    <h2>Skills</h2>
+    <div class="tags">
+      <span>UI/UX Design</span>
+      <span>Figma</span>
+      <span>HTML</span>
+      <span>CSS</span>
+      <span>JavaScript</span>
+      <span>Project Management</span>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projects">
+    <h2>Projects</h2>
+    <div class="cards">
+      <div class="card red">
+        <h3>KIMFRESH</h3>
+        <p>An IoT-based kimchi management system. I was the project manager and UI/UX designer.</p>
+      </div>
+      <div class="card orange">
+        <h3>Coco Theme Park</h3>
+        <p>A Coco-inspired website with an intro, a minigame and a character page.</p>
+      </div>
+      <div class="card green">
+        <h3>icekrem</h3>
+        <p>A fun web page of an ice cream in a fridge door, made with HTML, CSS and JS.</p>
+      </div>
+      <div class="card yellow">
+        <h3>USLS TechCycle</h3>
+        <p>A Green ICT proposal for an e-waste take-back program on campus.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <h2>Let's work together</h2>
+    <p>Have a project in mind? Say hello.</p>
+    <a href="mailto:youremail@example.com" class="btn">Email me</a>
+  </section>
+
+  <footer>© <span id="year"></span> Arianne Joy Tingson</footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
