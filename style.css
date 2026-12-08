@@ -1172,6 +1172,7 @@ footer {
   94% {
     transform: translateY(2px) rotate(2deg) scale(0.98);
   }
+}
 
   .top {
     position: fixed;
