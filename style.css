@@ -8,6 +8,7 @@
   --paper: #fcf8ee;
   --u: min(1vw, 1.5vh);
   --nav: clamp(56px, 4.6vw, 80px);
+  --footerSurprise: #ffc926;
 }
 
 * {
@@ -93,7 +94,10 @@ main section.in > * {
   opacity: 1;
   transform: none;
 }
-
+#surprise
+{
+    color: var(--footerSurprise);
+}
 .top {
   position: fixed;
   inset: 0 0 auto 0;
@@ -1143,6 +1147,30 @@ footer {
     html,
   body {
     overflow-x: clip;
+  }
+  .word i {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    animation:
+      pop 0.7s backwards calc(var(--n) * 70ms),
+      mobileWave 4.5s ease-in-out infinite calc(1.4s + var(--n) * 90ms);
+  }
+
+  .word i:active,
+  .word i.hop {
+    animation: bounce 0.5s;
+  }
+}
+
+@keyframes mobileWave {
+  0%, 82%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  88% {
+    transform: translateY(-10px) rotate(-5deg) scale(1.08);
+  }
+  94% {
+    transform: translateY(2px) rotate(2deg) scale(0.98);
   }
 
   .top {
