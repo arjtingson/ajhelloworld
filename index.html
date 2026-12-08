@@ -1,76 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arianne Joy Tingson | UI/UX Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arianne Tingson | AJHELLOWORLD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400..1000&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="nav">
-    <a href="#home" class="logo">AJT</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
-    <nav id="menu">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+<header class="top">
+  <a href="#home" class="logo"><span class="o">AJ</span><span class="g">HELLO</span><span class="r">WORLD</span></a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About me</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#community">Community</a>
+    <a href="#contact">Contact me</a>
+  </nav>
+</header>
 
-  <section class="hero" id="home">
-    <div class="hero-text">
-      <p>Hi, I'm</p>
-      <h1>Arianne Joy Tingson</h1>
-      <h2>I design <span id="role">interfaces</span></h2>
-      <a href="#projects" class="btn">See my work</a>
-    </div>
-    <div class="hero-photo">
-      <div class="blob"></div>
-      <img src="assets/arianne.png" alt="Arianne Joy Tingson sitting on a chair">
-    </div>
-  </section>
-
-  <section class="about" id="about">
-    <h2>About me</h2>
-    <p>
-      I'm a Bachelor of Information Technology student at the University of St. La Salle
-      in Bacolod City. I love turning ideas into clean, easy-to-use screens, from first
-      sketch in Figma to working code.
-    </p>
-  </section>
-
-  <section class="skills" id="skills">
-    <h2>Skills</h2>
-    <div class="tags">
-      <span>UI/UX Design</span>
-      <span>Figma</span>
-      <span>HTML</span>
-      <span>CSS</span>
-      <span>JavaScript</span>
-      <span>Project Management</span>
-    </div>
-  </section>
-
-  <section class="projects" id="projects">
-    <h2>Projects</h2>
-    <div class="cards">
-      <div class="card red">
-        <h3>KIMFRESH</h3>
-        <p>An IoT-based kimchi management system. I was the project manager and UI/UX designer.</p>
+<main>
+  <section id="home" class="hero">
+    <div class="intro">
+      <p class="hi">HI I'M</p>
+      <h1><span class="word">ARIANNE</span><span class="word">TINGSON</span></h1>
+      <div class="row">
+        <a href="#work" class="btn">SEE MY WORK</a>
+        <div class="ui">
+          <img src="assets/toolbar.png" alt="" class="toolbar">
+          <img src="assets/element2.png" alt="Achievement Get! A New Beginning" class="toast">
+        </div>
       </div>
+    </div>
+    <div class="photo">
+      <svg class="star" viewBox="0 0 100 100"><polygon points="50,2 62,36 98,36 69,57 80,92 50,71 20,92 31,57 2,36 38,36"/></svg>
+      <span class="tag">JOY</span>
+      <img src="assets/layer.png" alt="" class="me-bg">
+      <img src="assets/arianne.png" alt="Arianne smiling on a stool" class="me">
+      <img src="assets/element1.png" alt="I design that makes people look twice" class="prompt">
+    </div>
   </section>
 
-  <section class="contact" id="contact">
-    <h2>Let's work together</h2>
-    <p>Have a project in mind? Say hello.</p>
-    <a href="mailto:youremail@example.com" class="btn">Email me</a>
+  <section id="about" class="about">
+    <div class="lanyard">
+      <div class="badge" role="button" tabindex="0" aria-label="Flip the ID badge">
+        <div class="flip">
+          <img src="assets/ID.png" alt="Arianne Joy Tingson ID badge" class="front" draggable="false">
+          <div class="back">
+            <img src="assets/ID.png" alt="" class="strap" draggable="false">
+            <div class="card-back">
+              <span class="slot"></span>
+              <p class="scan">SCAN ME</p>
+              <div class="qr"><img src="assets/qrcode.jpg" alt="QR code to save Arianne's contact" draggable="false"></div>
+              <p class="note">Scan to save my contact</p>
+              <p class="brand">AJHELLOWORLD</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="pull">TAP ME!</span>
+    </div>
+    <div class="about-text">
+      <h2>ABOUT ME</h2>
+      <p>I'm Arianne Joy, a Bachelor of Information Technology student at the University of St. La Salle in Bacolod City.</p>
+      <p>I love turning messy ideas into friendly screens. Figma is my playground, and I design things that make people look twice.</p>
+      <p>When I'm not designing, I'm building with the Development Team at GDG Bacolod or laying out posters for my college org.</p>
+    </div>
   </section>
 
-  <footer>© <span id="year"></span> Arianne Joy Tingson</footer>
+  <section id="work" class="work">
+    <h2>MY WORK</h2>
+    <div class="tabs">
+      <button class="on" data-cat="website">Website Design</button>
+      <button data-cat="mobile">Mobile Application Design</button>
+      <button data-cat="infographic">Infographics</button>
+      <button data-cat="poster">Posters</button>
+    </div>
+    <div class="projects"></div>
+    <p class="empty" hidden>Coming soon.</p>
+  </section>
 
-  <script src="script.js"></script>
+  <section id="skills" class="skills">
+    <h2>SKILLS</h2>
+    <div class="tabs">
+      <button class="on" data-cat="frontend">Frontend</button>
+      <button data-cat="backend">Backend</button>
+      <button data-cat="tools">Tools</button>
+      <button data-cat="practices">Practices</button>
+    </div>
+    <div class="skill-list">
+      <article class="skill" data-cat="frontend"><h3>HTML / CSS</h3><p>Building clean, responsive layouts and turning designs into working pages.</p></article>
+      <article class="skill" data-cat="frontend"><h3>JavaScript</h3><p>Adding interactivity and small features that make a page feel alive.</p></article>
+      <article class="skill" data-cat="backend"><h3>PHP</h3><p>Server-side logic for forms, logins and handling data.</p></article>
+      <article class="skill" data-cat="backend"><h3>MySQL</h3><p>Designing tables and writing queries to store and fetch data.</p></article>
+      <article class="skill" data-cat="tools"><h3>Figma</h3><p>Where my ideas start: wireframes, prototypes and design systems.</p></article>
+      <article class="skill" data-cat="tools"><h3>Git &amp; GitHub</h3><p>Version control and teamwork with branches and pull requests.</p></article>
+      <article class="skill" data-cat="tools"><h3>Vercel</h3><p>Deploying my projects so anyone can open them online.</p></article>
+      <article class="skill" data-cat="tools"><h3>WordPress</h3><p>Still practising and exploring: building pages and trying out themes.</p></article>
+      <article class="skill" data-cat="practices"><h3>Debugging</h3><p>Hunting down bugs patiently and fixing them at the root.</p></article>
+      <article class="skill" data-cat="practices"><h3>Design <small>&amp; Implementation</small></h3><p>Turning Figma designs into pages that look just like the plan.</p></article>
+      <article class="skill" data-cat="practices"><h3>System Design</h3><p>Planning how the parts of a system fit together before building.</p></article>
+      <article class="skill" data-cat="practices"><h3>Test Driven Dev</h3><p>Writing tests first so every feature is built with confidence.</p></article>
+    </div>
+  </section>
+
+  <section id="community" class="community">
+    <h2>COMMUNITY</h2>
+    <div class="cards two">
+      <article class="card c1"><span>2026 – present</span><h3>Google Developer Groups Bacolod</h3><p>Development Team</p></article>
+      <article class="card c3"><span>2025 – 2026</span><h3>ITS, College of Computing Studies</h3><p>Online Manager and Layout Artist</p></article>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>CONTACT ME</h2>
+    <p>Got a project, an idea, or just want to say hi?</p>
+    <a class="btn big" href="mailto:itsariannetingson@gmail.com">itsariannetingson@gmail.com</a>
+    <p class="phone">09128011089</p>
+  </section>
+</main>
+
+<footer>Made with a lot of joy by Arianne Joy Tingson | Click anywhere for a surprise!</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
