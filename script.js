@@ -236,3 +236,28 @@ addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") show(index - 1);
   if (e.key === "ArrowRight") show(index + 1);
 });
+const menuBtn = document.querySelector(".menu-btn");
+const navMenu = document.querySelector("header.top nav");
+
+if (menuBtn && navMenu) {
+  menuBtn.addEventListener("click", e => {
+    e.stopPropagation();
+    const open = navMenu.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.innerHTML = open ? "&times;" : "&#9776;";
+  });
+
+  navMenu.querySelectorAll("a").forEach(a => {
+    a.addEventListener("click", () => {
+      navMenu.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.innerHTML = "&#9776;";
+    });
+  });
+
+  addEventListener("click", () => {
+    navMenu.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.innerHTML = "&#9776;";
+  });
+}
