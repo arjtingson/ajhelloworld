@@ -287,7 +287,7 @@ h1 {
   position: absolute;
   z-index: 1;
   left: 53.4%;
-  top: 150px;
+  top: 60px;
   width: calc(var(--u) * 50.6);
   animation: rise 1s 0.2s backwards;
 }
@@ -296,7 +296,7 @@ h1 {
   position: absolute;
   z-index: 0;
   left: calc(48.4% + var(--u) * 4.4);
-  top: calc(150px + var(--u) * 4.2);
+  top: calc(60px + var(--u) * 4.2);
   width: calc(var(--u) * 50.6);
   filter: drop-shadow(calc(var(--u) * 0.5) calc(var(--u) * 0.5) 0 rgba(0, 0, 0, 0.08));
   animation: rise 1s 0.2s backwards;
@@ -1508,8 +1508,8 @@ footer {
   }
 
   .me {
-    left: 55%;
-    top: -23px;
+    left: 10%;
+    top: 30px;
     width: 70vw;
     margin-left: -35vw;
   }
