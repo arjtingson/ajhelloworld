@@ -523,8 +523,20 @@ h3 {
   transform: none;
 }
 
-.typed {
+.hero-type-break {
+  display: block;
+  content: "";
+}
+
+.typed-line {
+  display: block;
+  min-height: 1.04em;
   color: var(--green);
+}
+
+.typed {
+  display: inline-block;
+  color: inherit;
 }
 
 .caret {
