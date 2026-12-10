@@ -1,372 +1,223 @@
-const colors = ["#f96015", "#d52518", "#18542a", "#9abc05", "#ffc926"];
+const { $, $$, lerp, clamp, esc, reduce, fine } = FX;
 
-document.querySelectorAll(".word").forEach((word, w) => {
-  const letters = word.textContent.trim().split("");
-  word.innerHTML = letters
-    .map((l, i) => `<i style="--n:${i + w * 7};color:${colors[(i + w * 2) % colors.length]}">${l}</i>`)
-    .join("");
-});
+const links = $$(".top nav a");
+const sections = $$("main section");
 
-document.querySelectorAll(".word i").forEach(l => {
-  l.addEventListener("pointerdown", () => {
-    l.classList.remove("hop");
-    void l.offsetWidth;
-    l.classList.add("hop");
-  });
-  l.addEventListener("animationend", e => e.animationName === "bounce" && l.classList.remove("hop"));
-});
-
-const links = document.querySelectorAll("nav a");
-const sections = document.querySelectorAll("main section");
 const spy = new IntersectionObserver(
-  entries => entries.forEach(e => {
-    if (e.isIntersecting) {
-      links.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id));
-    }
-  }),
+  entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id));
+      }
+    });
+  },
   { rootMargin: "-45% 0px -50% 0px" }
 );
+
 sections.forEach(s => spy.observe(s));
 
-const reveal = new IntersectionObserver(
-  entries => entries.forEach(e => e.isIntersecting && e.target.classList.add("in")),
-  { threshold: .08, rootMargin: "0px 0px -6% 0px" }
-);
-sections.forEach(s => reveal.observe(s));
+const badge = $(".badge");
+const hang = $(".hang");
+const lanyard = $(".lanyard");
+lanyard.dataset.reveal = "";
 
-const canvas = document.createElement("canvas");
-document.body.append(canvas);
-const ctx = canvas.getContext("2d");
-let bits = [];
-let running = false;
-
-function resize() {
-  canvas.width = innerWidth;
-  canvas.height = innerHeight;
-}
-resize();
-addEventListener("resize", resize);
-
-function confetti(x, y) {
-  for (let i = 0; i < 40; i++) {
-    bits.push({
-      x, y,
-      vx: (Math.random() - .5) * 12,
-      vy: Math.random() * -10 - 3,
-      size: Math.random() * 8 + 5,
-      color: colors[i % colors.length],
-      spin: Math.random() * 6
-    });
-  }
-  if (!running) {
-    running = true;
-    draw();
-  }
-}
-
-function draw() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  bits = bits.filter(b => b.y < canvas.height + 20);
-  bits.forEach(b => {
-    b.x += b.vx;
-    b.y += b.vy;
-    b.vy += .35;
-    b.spin += .2;
-    ctx.save();
-    ctx.translate(b.x, b.y);
-    ctx.rotate(b.spin);
-    ctx.fillStyle = b.color;
-    ctx.fillRect(-b.size / 2, -b.size / 4, b.size, b.size / 2);
-    ctx.restore();
-  });
-  if (bits.length) {
-    requestAnimationFrame(draw);
-  } else {
-    running = false;
-  }
-}
-
-addEventListener("click", e => confetti(e.clientX, e.clientY));
-
-const lanyard = document.querySelector(".lanyard");
-const badge = lanyard.querySelector(".badge");
-let angle = 0, speed = 0, dragging = false, last = 0, frame, startX, startY;
-
-function tilt(a) {
-  angle = a;
-  badge.style.transform = `rotate(${a}rad)`;
-}
-
-function swingBack(t) {
-  const dt = Math.min((t - last) / 1000, .033);
-  last = t;
-  speed += (-30 * Math.sin(angle) - 2 * speed) * dt;
-  tilt(angle + speed * dt);
-  if (Math.abs(angle) > .01 || Math.abs(speed) > .08) {
-    frame = requestAnimationFrame(swingBack);
-  } else {
-    tilt(0);
-    lanyard.classList.remove("drag");
-  }
-}
-
-function flip() {
-  badge.classList.toggle("flipped");
-  badge.classList.remove("shine");
-  void badge.offsetWidth;
-  badge.classList.add("shine");
-  lanyard.classList.add("pulled");
-}
-
-badge.addEventListener("pointerdown", e => {
-  cancelAnimationFrame(frame);
-  dragging = true;
-  speed = 0;
-  last = e.timeStamp;
-  startX = e.clientX;
-  startY = e.clientY;
-  lanyard.classList.add("drag", "pulled");
-  badge.setPointerCapture(e.pointerId);
-});
-
-badge.addEventListener("pointermove", e => {
-  if (!dragging) return;
-  const box = lanyard.getBoundingClientRect();
-  const a = -Math.atan2(e.clientX - (box.left + box.width / 2), Math.max(e.clientY - box.top, 40));
-  const dt = (e.timeStamp - last) / 1000;
-  if (dt > 0) speed = (a - angle) / dt;
-  last = e.timeStamp;
-  tilt(Math.max(-1.2, Math.min(1.2, a)));
-});
-
-badge.addEventListener("pointerup", e => {
-  dragging = false;
-  if (Math.hypot(e.clientX - startX, e.clientY - startY) < 8) {
-    flip();
-    speed = badge.classList.contains("flipped") ? 2.5 : -2.5;
-  } else {
-    speed = Math.max(-8, Math.min(8, speed));
-  }
-  last = performance.now();
-  frame = requestAnimationFrame(swingBack);
-});
+const flipBadge = () => badge.classList.toggle("flipped");
 
 badge.addEventListener("keydown", e => {
   if (e.key === "Enter" || e.key === " ") {
     e.preventDefault();
-    flip();
+    flipBadge();
   }
 });
 
-lanyard.addEventListener("click", e => e.stopPropagation());
+if (reduce) {
+  badge.addEventListener("click", flipBadge);
+} else {
+  let ang = 0;
+  let av = 0;
+  let str = 1;
+  let sv = 0;
+  let dragging = false;
+  let running = false;
+  let last = 0;
+  let moved = false;
+  let pid = null;
+  let ax = 0;
+  let ay = 0;
+  let gy = 1;
+  let sx = 0;
+  let sy = 0;
 
-const header = document.querySelector(".top");
-function shadow() {
-  header.classList.toggle("scrolled", scrollY > 10);
-}
-addEventListener("scroll", shadow);
-shadow();
+  const GRAV = 26;
+  const DAMP = 1.5;
+  const K = 170;
+  const KD = 8;
 
-
-const path = "assets/work/";
-const projects = [
-                    { cat: "website", title: "KIMFRESH", text: "A capstone project in which I served as Project Manager and UI/UX Designer. I am particularly proud of the final design, especially its color palette.", images: ["kimfresh-web-1.png", "kimfresh-web-2.png", "kimfresh-web-3.png"] },
-                    { cat: "website", title: "GDG Check-in", text: "A QR code check-in system for GDG Bacolod events, designed to register guests quickly and efficiently.", images: ["gdg-checkin-1.png", "gdg-checkin-2.png", "gdg-checkin-3.png"] },
-                    { cat: "website", title: "Barangay Links", text: "Case study to be published soon.", images: ["barangay-links-1.png", "barangay-links-2.png", "barangay-links-3.png"] },
-                    { cat: "mobile", title: "KIMFRESH", text: "A capstone project in which I served as Project Manager and UI/UX Designer. I am particularly proud of the final design, especially its color palette.", images: ["kimfresh-app-1.png", "kimfresh-app-2.png", "kimfresh-app-3.png"] },
-                    { cat: "mobile", title: "EZTRIP", text: "Case study to be published soon.", images: ["eztrip-1.png", "eztrip-2.png", "eztrip-3.png"] },
-                    { cat: "mobile", title: "FurrPet", text: "Case study to be published soon.", images: ["furrpet-1.png", "furrpet-2.png", "furrpet-3.png"] },
-                    { cat: "infographic", title: "Nightosphere", text: "Case study to be published soon.", images: ["nightosphere-1.png", "nightosphere-2.png", "nightosphere-3.png"] }
-                ];
-
-const categoryNames = { website: "Website Design", mobile: "Mobile Application Design", infographic: "Infographic", poster: "Poster" };
-
-const grid = document.querySelector(".projects");
-projects.forEach((p, i) => {
-  const card = document.createElement("article");
-  card.className = "project";
-  card.dataset.cat = p.cat;
-  card.tabIndex = 0;
-  const initials = p.title.replace(/[^A-Za-z]/g, "").slice(0, 2).toUpperCase();
-  card.innerHTML = `<div class="thumb tone-${i % 4}"><span class="ph">${initials}</span><img src="${path + p.images[0]}" alt="${p.title} preview" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></div><h3>${p.title}</h3><p>${p.text}</p>`;
-  p.tag = categoryNames[p.cat];
-  card.addEventListener("click", () => openBox(p));
-  card.addEventListener("keydown", e => e.key === "Enter" && openBox(p));
-  grid.append(card);
-});
-
-document.querySelectorAll(".tabs").forEach(tabs => {
-  const section = tabs.parentElement;
-  const empty = section.querySelector(".empty");
-  function pick(cat) {
-    tabs.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.cat === cat));
-    let shown = 0;
-    section.querySelectorAll("article[data-cat]").forEach(el => {
-      el.hidden = el.dataset.cat !== cat;
-      if (!el.hidden) {
-        el.style.setProperty("--i", shown);
-        shown++;
-      }
-    });
-    if (empty) empty.hidden = shown > 0;
-  }
-  tabs.addEventListener("click", e => {
-    const b = e.target.closest("button[data-cat]");
-    if (!b) return;
-    pick(b.dataset.cat);
-    b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-  });
-  pick(tabs.querySelector(".on").dataset.cat);
-});
-
-// ---------- photo preview (opens from Work and Community) ----------
-const box = document.createElement("div");
-box.className = "lightbox";
-box.hidden = true;
-box.innerHTML = `
-  <div class="sheet" role="dialog" aria-modal="true" aria-label="Photo preview">
-    <button class="x" aria-label="Close preview">&times;</button>
-    <div class="photo-side">
-      <img class="photo-big" alt="">
-      <p class="soon">Screens will be added soon.</p>
-      <button class="nav prev" aria-label="Previous photo">&lsaquo;</button>
-      <button class="nav next" aria-label="Next photo">&rsaquo;</button>
-    </div>
-    <div class="info">
-      <span class="chip"></span>
-      <h3></h3>
-      <p class="role"></p>
-      <p class="text"></p>
-      <p class="caption"></p>
-      <div class="thumbs"></div>
-      <p class="counter"></p>
-    </div>
-  </div>`;
-document.body.append(box);
-
-const sheet = box.querySelector(".sheet");
-const photoSide = box.querySelector(".photo-side");
-const big = box.querySelector(".photo-big");
-const chip = box.querySelector(".chip");
-const title = box.querySelector("h3");
-const role = box.querySelector(".role");
-const text = box.querySelector(".text");
-const caption = box.querySelector(".caption");
-const thumbs = box.querySelector(".thumbs");
-const counter = box.querySelector(".counter");
-
-let current, index = 0, opener;
-
-// if the big photo cannot load, show the "coming soon" message instead
-big.addEventListener("error", () => sheet.classList.add("nopic"));
-
-function show(i) {
-  index = (i + current.photos.length) % current.photos.length;
-  const photo = current.photos[index];
-
-  sheet.classList.remove("nopic");
-  big.classList.remove("swap");
-  void big.offsetWidth;
-  big.classList.add("swap");
-  big.src = current.base + photo.file;
-  big.alt = photo.caption || current.title + " photo " + (index + 1);
-
-  caption.textContent = photo.caption || "";
-  caption.hidden = !photo.caption;
-  counter.textContent = "Photo " + (index + 1) + " of " + current.photos.length;
-  thumbs.querySelectorAll("button").forEach((t, n) => t.classList.toggle("on", n === index));
-
-  // load the next photo early so the arrow feels instant
-  new Image().src = current.base + current.photos[(index + 1) % current.photos.length].file;
-}
-
-function openBox(p) {
-  // projects only list file names, albums list photos with captions
-  current = {
-    title: p.title,
-    tag: p.tag,
-    role: p.role,
-    text: p.text,
-    base: p.base || path,
-    photos: p.photos || p.images.map(file => ({ file }))
+  const paint = () => {
+    hang.style.transform = `rotate(${ang.toFixed(4)}rad) scale(${(1 / Math.sqrt(str)).toFixed(4)}, ${str.toFixed(4)})`;
   };
 
-  chip.textContent = current.tag || "";
-  chip.hidden = !current.tag;
-  title.textContent = current.title;
-  role.textContent = current.role || "";
-  role.hidden = !current.role;
-  text.textContent = current.text;
+  function frame(t) {
+    const dt = Math.min((t - last) / 1000 || 0.016, 1 / 30);
+    last = t;
 
-  thumbs.innerHTML = current.photos.map((ph, n) =>
-    `<button type="button" aria-label="Show photo ${n + 1}"><img src="${current.base + (ph.thumb || ph.file)}" alt="" onerror="this.parentElement.classList.add('missing')"></button>`
-  ).join("");
+    if (!dragging) {
+      for (let i = 0; i < 2; i++) {
+        const h = dt / 2;
+        av += (-GRAV * Math.sin(ang) - DAMP * av) * h;
+        ang += av * h;
+        sv += (-K * (str - 1) - KD * sv) * h;
+        str += sv * h;
+      }
+    }
 
-  box.classList.toggle("single", current.photos.length === 1);
-  opener = document.activeElement;
-  show(0);
-  box.hidden = false;
-  document.documentElement.style.overflow = "hidden";
-  box.querySelector(".x").focus();
+    paint();
+
+    const live =
+      dragging ||
+      Math.abs(ang) > 0.002 ||
+      Math.abs(av) > 0.02 ||
+      Math.abs(str - 1) > 0.002 ||
+      Math.abs(sv) > 0.02;
+
+    if (live) {
+      requestAnimationFrame(frame);
+    } else {
+      running = false;
+      ang = 0;
+      av = 0;
+      sv = 0;
+      str = 1;
+      paint();
+    }
+  }
+
+  const run = () => {
+    if (!running) {
+      running = true;
+      last = performance.now();
+      requestAnimationFrame(frame);
+    }
+  };
+
+  badge.addEventListener("pointerdown", e => {
+    if (e.button > 0) return;
+
+    const lr = lanyard.getBoundingClientRect();
+    ax = lr.left + lr.width / 2;
+    ay = lr.top;
+    gy = Math.max(60, e.clientY - ay);
+    sx = e.clientX;
+    sy = e.clientY;
+    dragging = true;
+    moved = false;
+    pid = e.pointerId;
+    badge.setPointerCapture(pid);
+    av = 0;
+    sv = 0;
+    run();
+  });
+
+  badge.addEventListener("pointermove", e => {
+    if (!dragging || e.pointerId !== pid) return;
+
+    if (Math.hypot(e.clientX - sx, e.clientY - sy) > 6) moved = true;
+
+    const vx = e.clientX - ax;
+    const vy = Math.max(20, e.clientY - ay);
+    const nAng = clamp(-Math.atan2(vx, vy), -1.35, 1.35);
+    const over = Math.hypot(vx, vy) / gy - 1;
+    const nStr = over > 0 ? 1 + 0.55 * (1 - Math.exp(-over * 1.6)) : 1;
+    const dt = Math.max(0.008, (e.timeStamp - (badge._t || e.timeStamp - 16)) / 1000);
+
+    badge._t = e.timeStamp;
+    av = lerp(av, clamp((nAng - ang) / dt, -14, 14), 0.4);
+    sv = lerp(sv, clamp((nStr - str) / dt, -10, 10), 0.4);
+    ang = nAng;
+    str = nStr;
+  });
+
+  const release = e => {
+    if (!dragging || e.pointerId !== pid) return;
+    dragging = false;
+    if (badge.hasPointerCapture(pid)) badge.releasePointerCapture(pid);
+    if (!moved && e.type === "pointerup") flipBadge();
+    run();
+  };
+
+  badge.addEventListener("pointerup", release);
+  badge.addEventListener("pointercancel", release);
 }
 
-function closeBox() {
-  box.hidden = true;
-  document.documentElement.style.overflow = "";
-  if (opener) opener.focus();
-}
+const grid = $(".work-grid");
+const filterBar = $(".filters");
+grid.dataset.reveal = "";
 
-box.addEventListener("click", e => {
-  e.stopPropagation();
-  if (e.target === box || e.target.closest(".x")) closeBox();
-  if (e.target.closest(".prev")) show(index - 1);
-  if (e.target.closest(".next")) show(index + 1);
-  const thumb = e.target.closest(".thumbs button");
-  if (thumb) show([...thumbs.children].indexOf(thumb));
+const kindOf = c => (/mobile/i.test(c) ? "mobile" : /info/i.test(c) ? "info" : "web");
+
+const mock = k =>
+  k === "mobile"
+    ? '<span class="dev dev-mobile"><span class="screen"><b class="a h"></b><b class="r"></b><b class="r"></b></span></span>'
+    : k === "info"
+    ? '<span class="dev dev-info"><span class="screen"><b class="a h"></b><b class="c"></b><b class="r"></b><b class="r"></b></span></span>'
+    : '<span class="dev dev-web"><span class="screen"><b class="a h"></b><span class="r"><b></b><b></b><b></b></span></span></span>';
+
+PROJECTS.forEach((p, n) => {
+  const li = document.createElement("li");
+  li.className = "pc-wrap";
+  li.dataset.cat = p.category;
+  li.style.setProperty("--i", n);
+
+  const soon = /soon/i.test(p.text);
+  const kind = kindOf(p.category);
+
+  li.innerHTML = `<a class="pc" data-k="${kind}" href="project.html?p=${esc(p.id)}">
+    <span class="pc-media"><span class="num">${String(n + 1).padStart(2, "0")}</span>${mock(kind)}</span>
+    <span class="pc-body">
+      <h3>${esc(p.title)}</h3>
+      <span class="tags"><span class="tag">${esc(p.category)}</span>${soon ? '<span class="tag soon">Coming soon</span>' : ""}</span>
+      <span class="go">${soon ? "Preview" : "View case study"}</span>
+    </span></a>`;
+
+  grid.append(li);
+
+  const probe = new Image();
+  probe.onload = () => {
+    probe.alt = "";
+    if (kind === "mobile") {
+      $(".screen", li).replaceChildren(probe);
+    } else {
+      const m = $(".pc-media", li);
+      m.classList.add("has-cover");
+      m.append(probe);
+    }
+  };
+  probe.src = "assets/work/" + p.images[0];
 });
 
-addEventListener("keydown", e => {
-  if (box.hidden) return;
-  if (e.key === "Escape") closeBox();
-  if (e.key === "ArrowLeft") show(index - 1);
-  if (e.key === "ArrowRight") show(index + 1);
+const cats = ["All", ...new Set(PROJECTS.map(p => p.category))];
+filterBar.innerHTML = cats
+  .map(
+    (c, i) =>
+      `<button type="button" class="${i ? "" : "on"}" data-c="${esc(c)}">${esc(c)}<b>${
+        c === "All" ? PROJECTS.length : PROJECTS.filter(p => p.category === c).length
+      }</b></button>`
+  )
+  .join("");
+
+filterBar.addEventListener("click", e => {
+  const b = e.target.closest("button[data-c]");
+  if (!b) return;
+
+  filterBar.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+
+  let n = 0;
+  $$(".pc-wrap", grid).forEach(li => {
+    li.hidden = b.dataset.c !== "All" && li.dataset.cat !== b.dataset.c;
+    if (!li.hidden) li.style.setProperty("--i", n++);
+  });
 });
 
-// swipe left or right on a phone to change photos
-let touchX = 0;
-photoSide.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, { passive: true });
-photoSide.addEventListener("touchend", e => {
-  const moved = e.changedTouches[0].clientX - touchX;
-  if (Math.abs(moved) > 50) show(index + (moved < 0 ? 1 : -1));
-}, { passive: true });
-
-const menuBtn = document.querySelector(".menu-btn");
-const navMenu = document.querySelector("header.top nav");
-
-if (menuBtn && navMenu) {
-  menuBtn.addEventListener("click", e => {
-    e.stopPropagation();
-    const open = navMenu.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", String(open));
-    menuBtn.innerHTML = open ? "&times;" : "&#9776;";
-  });
-
-  navMenu.querySelectorAll("a").forEach(a => {
-    a.addEventListener("click", () => {
-      navMenu.classList.remove("open");
-      menuBtn.setAttribute("aria-expanded", "false");
-      menuBtn.innerHTML = "&#9776;";
-    });
-  });
-
-  addEventListener("click", () => {
-    navMenu.classList.remove("open");
-    menuBtn.setAttribute("aria-expanded", "false");
-    menuBtn.innerHTML = "&#9776;";
-  });
-}
-
-// ---------- community albums (edit the captions to match your photos) ----------
 const itsAlbum = {
   title: "ITS, College of Computing Studies",
   tag: "2025 \u2013 2026",
@@ -396,86 +247,210 @@ const gdgAlbum = {
 
 const albums = { its: itsAlbum, gdg: gdgAlbum };
 
-document.querySelectorAll(".org-img").forEach(b => {
-  b.addEventListener("click", () => openBox(albums[b.dataset.album]));
-});
+const box = document.createElement("div");
+box.className = "lightbox";
+box.hidden = true;
+box.innerHTML = `
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <button class="x" aria-label="Close preview">&times;</button>
+    <div class="photo-side">
+      <img class="photo-big" alt="">
+      <p class="soon">Photos will be added soon.</p>
+      <button class="nav prev" aria-label="Previous photo">&lsaquo;</button>
+      <button class="nav next" aria-label="Next photo">&rsaquo;</button>
+    </div>
+    <div class="info">
+      <span class="chip"></span>
+      <h3></h3>
+      <p class="role"></p>
+      <p class="text"></p>
+      <p class="caption"></p>
+      <div class="thumbs"></div>
+      <p class="counter"></p>
+    </div>
+  </div>`;
+document.body.append(box);
 
+const sheet = $(".sheet", box);
+const photoSide = $(".photo-side", box);
+const big = $(".photo-big", box);
+const chip = $(".chip", box);
+const title = $("h3", box);
+const role = $(".role", box);
+const text = $(".text", box);
+const caption = $(".caption", box);
+const thumbs = $(".thumbs", box);
+const counter = $(".counter", box);
 
-// ---------- extra touches ----------
-// community cards pop in one by one
-document.querySelectorAll(".org").forEach((o, n) => o.style.setProperty("--i", n));
+let current;
+let index = 0;
+let opener;
+let touchX = 0;
 
-// scroll progress bar + back to top button
-const bar = document.createElement("div");
-bar.className = "progress";
-document.body.append(bar);
+big.addEventListener("error", () => sheet.classList.add("nopic"));
 
-const toTop = document.createElement("a");
-toTop.className = "to-top";
-toTop.href = "#home";
-toTop.setAttribute("aria-label", "Back to top");
-toTop.innerHTML = "&uarr;";
-document.body.append(toTop);
+function show(i) {
+  index = (i + current.photos.length) % current.photos.length;
+  const photo = current.photos[index];
 
-function onScroll() {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  bar.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
-  toTop.classList.toggle("show", scrollY > 600);
+  sheet.classList.remove("nopic");
+  big.src = current.base + photo.file;
+  big.alt = photo.caption || current.title + " photo " + (index + 1);
+  caption.textContent = photo.caption || "";
+  caption.hidden = !photo.caption;
+  counter.textContent = "Photo " + (index + 1) + " of " + current.photos.length;
+  thumbs.querySelectorAll("button").forEach((t, n) => t.classList.toggle("on", n === index));
+
+  new Image().src = current.base + current.photos[(index + 1) % current.photos.length].file;
 }
-addEventListener("scroll", onScroll, { passive: true });
-onScroll();
 
+function openBox(p) {
+  current = {
+    title: p.title,
+    tag: p.tag,
+    role: p.role,
+    text: p.text,
+    base: p.base,
+    photos: p.photos
+  };
 
-// sparkles that follow the mouse (desktop only)
-let lastSpark = 0;
-addEventListener("pointermove", e => {
-  if (e.pointerType !== "mouse" || Date.now() - lastSpark < 70) return;
-  lastSpark = Date.now();
-  const s = document.createElement("span");
-  s.className = "sparkle";
-  s.style.left = e.clientX + "px";
-  s.style.top = e.clientY + "px";
-  s.style.background = colors[Math.floor(Math.random() * colors.length)];
-  document.body.append(s);
-  setTimeout(() => s.remove(), 700);
+  chip.textContent = current.tag || "";
+  chip.hidden = !current.tag;
+  title.textContent = current.title;
+  role.textContent = current.role || "";
+  role.hidden = !current.role;
+  text.textContent = current.text;
+
+  thumbs.innerHTML = current.photos
+    .map(
+      (ph, n) =>
+        `<button type="button" aria-label="Show photo ${n + 1}"><img src="${
+          current.base + (ph.thumb || ph.file)
+        }" alt=""></button>`
+    )
+    .join("");
+
+  box.classList.toggle("single", current.photos.length === 1);
+  opener = document.activeElement;
+  show(0);
+  box.hidden = false;
+  document.documentElement.style.overflow = "hidden";
+  $(".x", box).focus();
+}
+
+function closeBox() {
+  box.hidden = true;
+  document.documentElement.style.overflow = "";
+  if (opener) opener.focus();
+}
+
+box.addEventListener("click", e => {
+  e.stopPropagation();
+  if (e.target === box || e.target.closest(".x")) closeBox();
+  if (e.target.closest(".prev")) show(index - 1);
+  if (e.target.closest(".next")) show(index + 1);
+
+  const thumb = e.target.closest(".thumbs button");
+  if (thumb) show([...thumbs.children].indexOf(thumb));
 });
 
-// the hero photo moves slightly with the mouse
-const heroBox = document.querySelector(".hero");
-const heroPhoto = document.querySelector(".me");
-const heroBack = document.querySelector(".me-bg");
-heroBox.addEventListener("pointermove", e => {
-  if (e.pointerType !== "mouse") return;
-  const x = e.clientX / innerWidth - 0.5;
-  const y = e.clientY / innerHeight - 0.5;
-  heroPhoto.style.transform = "translate(" + x * -18 + "px," + y * -10 + "px)";
-  heroBack.style.transform = "translate(" + x * -8 + "px," + y * -4 + "px)";
-});
-heroBox.addEventListener("pointerleave", () => {
-  heroPhoto.style.transform = "";
-  heroBack.style.transform = "";
+addEventListener("keydown", e => {
+  if (box.hidden) return;
+  if (e.key === "Escape") closeBox();
+  if (e.key === "ArrowLeft") show(index - 1);
+  if (e.key === "ArrowRight") show(index + 1);
 });
 
+photoSide.addEventListener(
+  "touchstart",
+  e => {
+    touchX = e.touches[0].clientX;
+  },
+  { passive: true }
+);
 
-// section titles: split into letters so they can pop in one by one
-document.querySelectorAll("h2").forEach(h => {
-  const text = h.textContent.trim();
-  h.setAttribute("aria-label", text);
-  h.innerHTML = text.split("").map((l, n) =>
-    l === " " ? "<i aria-hidden='true' style='--n:" + n + "'>&nbsp;</i>" : "<i aria-hidden='true' style='--n:" + n + "'>" + l + "</i>"
-  ).join("");
-});
+photoSide.addEventListener(
+  "touchend",
+  e => {
+    const moved = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(moved) > 50) show(index + (moved < 0 ? 1 : -1));
+  },
+  { passive: true }
+);
 
-// project cards tilt toward the mouse (desktop only)
-document.querySelectorAll(".project").forEach(card => {
-  card.addEventListener("pointermove", e => {
-    if (e.pointerType !== "mouse") return;
-    const r = card.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    card.style.transform = "perspective(800px) rotateX(" + y * -7 + "deg) rotateY(" + x * 7 + "deg) translateY(-6px)";
+$$(".org-img").forEach(b => b.addEventListener("click", () => openBox(albums[b.dataset.album])));
+
+const typed = $(".typed");
+if (typed && !reduce) {
+  const words = ["look twice", "smile", "stay a little longer", "come back"];
+  let w = 0;
+  let n = words[0].length;
+  let erasing = false;
+
+  const tick = () => {
+    const word = words[w];
+    typed.textContent = word.slice(0, n);
+
+    if (!erasing && n === word.length) {
+      erasing = true;
+      return setTimeout(tick, 1900);
+    }
+
+    if (erasing && n === 0) {
+      erasing = false;
+      w = (w + 1) % words.length;
+      return setTimeout(tick, 350);
+    }
+
+    n += erasing ? -1 : 1;
+    setTimeout(tick, erasing ? 35 : 80);
+  };
+
+  setTimeout(tick, 2200);
+}
+
+const heroEl = $(".hero");
+if (heroEl && fine && !reduce) {
+  heroEl.addEventListener("mousemove", e => {
+    const r = heroEl.getBoundingClientRect();
+    heroEl.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+    heroEl.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
   });
-  card.addEventListener("pointerleave", () => {
-    card.style.transform = "";
+}
+
+if (fine && !reduce) {
+  $$(".pc").forEach(card => {
+    card.addEventListener("mousemove", e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(800px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(
+        x * 10
+      ).toFixed(2)}deg) translateY(-4px)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
   });
+}
+
+$$(".stat b").forEach(b => {
+  const to = +b.dataset.to;
+  if (reduce) {
+    b.textContent = to;
+    return;
+  }
+
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    let n = 0;
+    const t = setInterval(() => {
+      b.textContent = ++n;
+      if (n >= to) clearInterval(t);
+    }, 160);
+  }).observe(b);
 });
+
+FX.start();

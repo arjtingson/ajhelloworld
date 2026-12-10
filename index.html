@@ -1,157 +1,229 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fcf8ee">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f3f2">
+<meta name="description" content="Arianne Joy Tingson is a UI/UX designer and Bachelor of Information Technology student in Bacolod City.">
 <title>Arianne Tingson | AJHELLOWORLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400..1000&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400..1000&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>
+  document.documentElement.className = "js";
+  try {
+    if (sessionStorage.getItem("ct")) {
+      document.documentElement.classList.add("arrive");
+      sessionStorage.removeItem("ct");
+    }
+  } catch (e) {}
+</script>
 </head>
 <body>
 
+<div class="progress" aria-hidden="true"></div>
+<div class="curtain" aria-hidden="true"><span>ajhelloworld</span></div>
+
 <header class="top">
-  <a href="#home" class="logo"><span class="o">AJ</span><span class="g">HELLO</span><span class="r">WORLD</span></a>
-  <button type="button" class="menu-btn" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About me</a>
-    <a href="#work">Work</a>
-    <a href="#skills">Skills</a>
-    <a href="#community">Community</a>
-    <a href="#contact">Contact me</a>
+  <a href="#home" class="logo" aria-label="ajhelloworld home"><span class="mono">aj</span><span class="lbl">ajhelloworld</span></a>
+  <nav aria-label="Main">
+    <a href="#home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span class="lbl">Home</span></a>
+    <a href="#about"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg><span class="lbl">About</span></a>
+    <a href="#work"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg><span class="lbl">Work</span></a>
+    <a href="#skills"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg><span class="lbl">Skills</span></a>
+    <a href="#community"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.5.7 4 2.7 4 5.5"/></svg><span class="lbl">Community</span></a>
+    <a href="#contact"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="lbl">Contact</span></a>
   </nav>
+  <button type="button" class="menu-btn" aria-label="Toggle navigation" aria-expanded="false" hidden>Menu</button>
 </header>
+
 <main>
   <section id="home" class="hero">
-    <div class="intro">
-      <p class="hi">HELLO, I'M <span class="wave">&#128075;</span></p>
-      <h1><span class="word">ARIANNE</span><span class="word">TINGSON</span></h1>
-      <div class="row">
-        <a href="#work" class="btn">VIEW MY WORK</a>
-        <div class="ui">
-          <img src="assets/toolbar.png" alt="" class="toolbar">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-hero-fade>Arianne Joy Tingson &middot; UI/UX Designer</p>
+        <h1 aria-label="I design interfaces that make people look twice."><span class="hw"><i style="--i:0">I</i></span> <span class="hw"><i style="--i:1">design</i></span> <span class="hw"><i style="--i:2">interfaces</i></span> <span class="hw"><i style="--i:3">that</i></span> <span class="hw"><i style="--i:4">make</i></span> <span class="hw"><i style="--i:5">people</i></span> <span class="typed" aria-hidden="true">look twice</span><span class="caret" aria-hidden="true"></span></h1>
+        <p class="hero-sub" data-hero-fade>Bachelor of Information Technology student at the University of St. La Salle in Bacolod City, designing websites, mobile apps, infographics and posters.</p>
+        <div class="btns" data-hero-fade>
+          <a href="#work" class="pill fill">View work</a>
+          <a href="#about" class="pill ghost">About me</a>
         </div>
+        <p class="hint" data-hero-fade><i></i>Drag to swing &middot; pull down to stretch &middot; click to flip</p>
       </div>
-    </div>
-    <div class="photo">
-      <svg class="star" viewBox="0 0 100 100"><polygon points="50,2 62,36 98,36 69,57 80,92 50,71 20,92 31,57 2,36 38,36"/></svg>
-      <span class="tag">JOY</span>
-      <img src="assets/layer.png" alt="" class="me-bg">
-      <img src="assets/arianne.png" alt="Arianne smiling on a stool" class="me">
-      <img src="assets/element1.png" alt="I design that makes people look twice" class="prompt">
-    </div>
-  </section>
-
-  <div class="ribbon" aria-hidden="true"></div>
-
-  <section id="about" class="about">
-    <div class="lanyard">
-      <div class="badge" role="button" tabindex="0" aria-label="Flip the ID badge">
-        <div class="flip">
-          <img src="assets/ID.png" alt="Arianne Joy Tingson ID badge" class="front" draggable="false">
-          <div class="back">
-            <img src="assets/ID.png" alt="" class="strap" draggable="false">
-            <div class="card-back">
-              <span class="slot"></span>
-              <p class="scan">SCAN ME</p>
-              <div class="qr"><img src="assets/qrcode.jpg" alt="QR code to save Arianne's contact" draggable="false"></div>
-              <p class="note">Scan to save my contact</p>
-              <p class="brand">AJHELLOWORLD</p>
+      <div class="lanyard">
+        <div class="hang">
+          <div class="tilt">
+            <div class="badge" role="button" tabindex="0" aria-label="Flip the ID badge">
+              <div class="flip">
+                <img src="assets/ID-web.png" alt="Arianne Joy Tingson ID badge" class="front" draggable="false">
+                <img src="assets/ID-back.png" alt="Back of the ID badge with a QR code to save Arianne's contact" class="back" draggable="false">
+              </div>
             </div>
           </div>
         </div>
-      </div> 
-      <span class="pull">Tap or pull the badge</span>
+      </div>
     </div>
-    <div class="about-text">
-      <h2>ABOUT ME</h2>
-      <p>It is a pleasure to meet you. I am Arianne Joy Tingson, a Bachelor of Information Technology student at the University of St. La Salle in Bacolod City.</p>
-      <p>I enjoy turning rough ideas into clear and friendly interfaces. Figma is my main design tool, and I aim to create designs that are both functional and memorable.</p>
-      <p>Outside of my studies, I serve on the Development Team of GDG Bacolod and design posters for my college organization.</p>
+  </section>
+
+  <section id="about" class="about">
+    <div class="about-grid">
+      <div class="about-visual" data-reveal>
+        <img src="assets/joy.png" alt="Arianne smiling on a stool, legs crossed" loading="lazy">
+      </div>
+
+      <div class="about-copy">
+        <h2 data-split>About me</h2>
+        <p class="statement" data-fill>I enjoy turning rough ideas into clear and friendly interfaces that are both functional and memorable.</p>
+        <ol class="story">
+          <li class="chap" data-reveal>
+            <span class="yr">2023</span>
+            <h3>Where it started</h3>
+            <p data-fill="0.8">I began my Bachelor of Science in Information Technology at the University of St. La Salle in Bacolod City, right where design and code meet.</p>
+          </li>
+          <li class="chap" data-reveal>
+            <span class="yr">2024</span>
+            <h3>Designing for real</h3>
+            <p data-fill="0.8">I designed the FurrPet app, started on Barangay Links for the university, and took a commission to design the Nightosphere infographic.</p>
+          </li>
+          <li class="chap" data-reveal>
+            <span class="yr">2025</span>
+            <h3>Leading and designing</h3>
+            <p data-fill="0.8">I became project manager and UI/UX designer of KIMFRESH, designed the EZTRIP travel app, and joined ITS as Online Manager and Layout Artist.</p>
+          </li>
+          <li class="chap" data-reveal>
+            <span class="yr">2026</span>
+            <h3>Building with others</h3>
+            <p data-fill="0.8">I joined the Development Team of GDG Bacolod to build a QR check-in system for events, and received the Excellence in Research and Technology Innovation Award.</p>
+          </li>
+          <li class="chap now" data-reveal>
+            <span class="yr">Now</span>
+            <h3>Still learning</h3>
+            <p data-fill="0.8">Figma is my main tool, and I build with HTML, CSS, JavaScript, PHP, MySQL, Flutter and Firebase. I am always looking for the next interface worth making people look twice.</p>
+          </li>
+        </ol>
+      </div>
     </div>
+  </section>
+
+  <section id="services" class="services">
+    <div class="head">
+      <h2 data-split>What I design</h2>
+      <p class="lead" data-fill="0.72">From a first sketch to a finished screen, these are the kinds of work I enjoy the most.</p>
+    </div>
+    <ul class="svc-list" data-reveal>
+      <li style="--i:0"><a class="svc" href="#work"><span class="n">01</span><h3>Website Design</h3><p>Clean, responsive layouts that carry a design from wireframe to a working page.</p></a></li>
+      <li style="--i:1"><a class="svc" href="#work"><span class="n">02</span><h3>Mobile App Design</h3><p>Friendly, easy-to-use app screens, such as KIMFRESH, EZTRIP and FurrPet.</p></a></li>
+      <li style="--i:2"><a class="svc" href="#work"><span class="n">03</span><h3>Infographics</h3><p>Turning information into clear visuals that are quick to read and nice to look at.</p></a></li>
+      <li style="--i:3"><a class="svc" href="#community"><span class="n">04</span><h3>Posters</h3><p>Posters and layouts for my college organization, ITS.</p></a></li>
+    </ul>
+  </section>
+
+  <section class="stats">
+    <div class="stat" data-reveal><b data-to="6">0</b><span>Projects designed</span></div>
+    <div class="stat" data-reveal><b data-to="4">0</b><span>Kinds of design</span></div>
+    <div class="stat" data-reveal><b data-to="2">0</b><span>Communities</span></div>
   </section>
 
   <section id="work" class="work">
-    <h2>MY WORK</h2>
-    <p class="lead">A selection of my design projects. Choose a category to browse, then select a project to view its photos.</p>
-    <div class="tabs">
-      <button class="on" data-cat="website">Website Design</button>
-      <button data-cat="mobile">Mobile Application Design</button>
-      <button data-cat="infographic">Infographics</button>
-      <button data-cat="poster">Posters</button>
+    <div class="head">
+      <h2 data-split>My work</h2>
+      <p class="lead" data-fill="0.72">A selection of my design projects. Select a project to view the full case study and its gallery.</p>
     </div>
-    <div class="projects"></div>
-    <p class="empty" hidden>Projects for this category will be added soon. Please check back later.</p>
+    <div class="filters" role="group" aria-label="Filter projects"></div>
+    <ul class="work-grid"></ul>
   </section>
 
   <section id="skills" class="skills">
-    <h2>SKILLS</h2>
-    <p class="lead">The tools and working practices I apply to every project.</p>
-    <div class="tabs">
-      <button class="on" data-cat="frontend">Frontend</button>
-      <button data-cat="backend">Backend</button>
-      <button data-cat="tools">Tools</button>
-      <button data-cat="practices">Practices</button>
+    <div class="head">
+      <h2 data-split>Skills</h2>
+      <p class="lead" data-fill="0.72">The tools and working practices I apply to every project.</p>
     </div>
-    <div class="skill-list">
-      <article class="skill" data-cat="frontend"><h3>HTML / CSS</h3><p>Building clean, responsive layouts and translating designs into working web pages.</p></article>
-      <article class="skill" data-cat="frontend"><h3>JavaScript</h3><p>Adding interactivity so that web pages feel dynamic and engaging.</p></article>
-      <article class="skill" data-cat="backend"><h3>PHP</h3><p>Server-side logic for forms, logins, and data handling.</p></article>
-      <article class="skill" data-cat="backend"><h3>MySQL</h3><p>Designing database tables and writing queries to store and retrieve data.</p></article>
-      <article class="skill" data-cat="tools"><h3>Figma</h3><p>Creating wireframes, prototypes, and design systems.</p></article>
-      <article class="skill" data-cat="tools"><h3>Git &amp; GitHub</h3><p>Version control and team collaboration through branches and pull requests.</p></article>
-      <article class="skill" data-cat="tools"><h3>Vercel</h3><p>Deploying projects online so that they are accessible to everyone.</p></article>
-      <article class="skill" data-cat="tools"><h3>WordPress</h3><p>Currently learning: building pages and exploring themes.</p></article>
-      <article class="skill" data-cat="practices"><h3>Debugging</h3><p>Identifying issues and resolving them at the root cause.</p></article>
-      <article class="skill" data-cat="practices"><h3>Design <small>&amp; Implementation</small></h3><p>Translating Figma designs into pages that match the original plan.</p></article>
-      <article class="skill" data-cat="practices"><h3>System Design</h3><p>Planning how the components fit together before development begins.</p></article>
-      <article class="skill" data-cat="practices"><h3>Test Driven Dev</h3><p>Writing tests first so that every feature is built with confidence.</p></article>
+    <div class="skill-cards" data-reveal>
+      <article class="sk">
+        <header><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Frontend</h3><span class="n">01</span></header>
+        <ul>
+          <li><b>HTML / CSS</b><span>Building clean, responsive layouts and translating designs into working web pages.</span></li>
+          <li><b>JavaScript</b><span>Adding interactivity so that web pages feel dynamic and engaging.</span></li>
+        </ul>
+      </article>
+      <article class="sk">
+        <header><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><h3>Backend</h3><span class="n">02</span></header>
+        <ul>
+          <li><b>PHP</b><span>Server-side logic for forms, logins, and data handling.</span></li>
+          <li><b>MySQL</b><span>Designing database tables and writing queries to store and retrieve data.</span></li>
+        </ul>
+      </article>
+      <article class="sk">
+        <header><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.7 2.7-2.3-.7-.7-2.3z"/></svg></span><h3>Tools</h3><span class="n">03</span></header>
+        <ul>
+          <li><b>Figma</b><span>Creating wireframes, prototypes, and design systems.</span></li>
+          <li><b>Git &amp; GitHub</b><span>Version control and team collaboration through branches and pull requests.</span></li>
+          <li><b>Vercel</b><span>Deploying projects online so that they are accessible to everyone.</span></li>
+          <li><b>WordPress</b><span>Currently learning: building pages and exploring themes.</span></li>
+        </ul>
+      </article>
+      <article class="sk">
+        <header><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span><h3>Practices</h3><span class="n">04</span></header>
+        <ul>
+          <li><b>Debugging</b><span>Identifying issues and resolving them at the root cause.</span></li>
+          <li><b>Design &amp; Implementation</b><span>Translating Figma designs into pages that match the original plan.</span></li>
+          <li><b>System Design</b><span>Planning how the components fit together before development begins.</span></li>
+          <li><b>Test Driven Dev</b><span>Writing tests first so that every feature is built with confidence.</span></li>
+        </ul>
+      </article>
     </div>
   </section>
 
+  <section class="reel">
+    <div class="head">
+      <h2 data-split>Behind the screens</h2>
+      <p class="lead" data-fill="0.72">The people and teams I design and build with.</p>
+    </div>
+    <div class="reel-wrap"><div class="track"><figure><img src="assets/community/gdg-1-thumb.jpg" alt="GDG Bacolod photo" loading="lazy"><figcaption>GDG Bacolod</figcaption></figure><figure><img src="assets/community/its-1-thumb.jpg" alt="ITS photo" loading="lazy"><figcaption>ITS</figcaption></figure><figure><img src="assets/community/its-3-thumb.jpg" alt="ITS photo" loading="lazy"><figcaption>ITS</figcaption></figure><figure><img src="assets/community/its-2-thumb.jpg" alt="ITS photo" loading="lazy"><figcaption>ITS</figcaption></figure><figure><img src="assets/community/its-4-thumb.jpg" alt="ITS photo" loading="lazy"><figcaption>ITS</figcaption></figure><figure><img src="assets/community/its-6-thumb.jpg" alt="ITS photo" loading="lazy"><figcaption>ITS</figcaption></figure><figure><img src="assets/community/its-5-thumb.jpg" alt="ITS photo" loading="lazy"><figcaption>ITS</figcaption></figure><figure aria-hidden="true"><img src="assets/community/gdg-1-thumb.jpg" alt="" loading="lazy"><figcaption>GDG Bacolod</figcaption></figure><figure aria-hidden="true"><img src="assets/community/its-1-thumb.jpg" alt="" loading="lazy"><figcaption>ITS</figcaption></figure><figure aria-hidden="true"><img src="assets/community/its-3-thumb.jpg" alt="" loading="lazy"><figcaption>ITS</figcaption></figure><figure aria-hidden="true"><img src="assets/community/its-2-thumb.jpg" alt="" loading="lazy"><figcaption>ITS</figcaption></figure><figure aria-hidden="true"><img src="assets/community/its-4-thumb.jpg" alt="" loading="lazy"><figcaption>ITS</figcaption></figure><figure aria-hidden="true"><img src="assets/community/its-6-thumb.jpg" alt="" loading="lazy"><figcaption>ITS</figcaption></figure><figure aria-hidden="true"><img src="assets/community/its-5-thumb.jpg" alt="" loading="lazy"><figcaption>ITS</figcaption></figure></div></div>
+  </section>
+
   <section id="community" class="community">
-    <h2>COMMUNITY</h2>
-    <p class="lead">The communities I am proud to be part of. Select a photo to view more.</p>
-    <div class="cards two">
-      <article class="org">
+    <div class="head">
+      <h2 data-split>Community</h2>
+      <p class="lead" data-fill="0.72">The communities I am proud to be part of. Select a photo to view more.</p>
+    </div>
+    <div class="cards">
+      <article class="org org-a" data-reveal>
         <button type="button" class="org-img" data-album="gdg" aria-label="View photo of Google Developer Groups Bacolod">
-          <span class="ph">GDG</span>
-          <img src="assets/community/gdg-1.jpg" alt="Google Developer Groups Bacolod DevFest 2026 group photo" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()">
-          <span class="when">2026 &ndash; present</span>
-          <span class="count">View photo</span>
+          <span class="frame"><img src="assets/community/gdg-1.jpg" alt="Google Developer Groups Bacolod DevFest 2026 group photo" loading="lazy"></span>
+          <span class="chip-d">2026 &ndash; present</span>
+          <span class="view-pill">View photo</span>
         </button>
         <h3>Google Developer Groups Bacolod</h3>
         <p class="role">Development Team Member</p>
-        <p class="desc">Working alongside fellow student developers on GDG Bacolod&rsquo;s community events, including a QR code check-in system for guest registration.</p>
+        <p class="desc" data-fill="0.8">Working alongside fellow student developers on GDG Bacolod&rsquo;s community events, including a QR code check-in system for guest registration.</p>
       </article>
-      <article class="org">
+      <article class="org org-b" data-reveal>
         <button type="button" class="org-img" data-album="its" aria-label="View 6 photos of ITS, College of Computing Studies">
-          <img src="assets/community/its-6.jpg" alt="ITS officers in formal wear holding certificates of recognition" loading="lazy">
-          <span class="when">2025 &ndash; 2026</span>
-          <span class="count">6 photos</span>
+          <span class="frame"><img src="assets/community/its-6.jpg" alt="ITS officers in formal wear holding certificates of recognition" loading="lazy"></span>
+          <span class="chip-d">2025 &ndash; 2026</span>
+          <span class="view-pill">6 photos</span>
         </button>
         <h3>ITS, College of Computing Studies</h3>
         <p class="role">Online Manager and Layout Artist</p>
-        <p class="desc">Managing the society&rsquo;s online presence and designing posters for my college organization.</p>
+        <p class="desc" data-fill="0.8">Managing the society&rsquo;s online presence and designing posters for my college organization.</p>
       </article>
     </div>
   </section>
 
   <section id="contact" class="contact">
-    <div class="contact-box">
-      <h2>CONTACT ME</h2>
-      <p>Have a project or an idea to discuss? I would be glad to hear from you.</p>
-      <a class="btn big" href="mailto:itsariannetingson@gmail.com">itsariannetingson@gmail.com</a>
-      <p class="phone">09128011089</p>
-    </div>
+    <h2 class="huge" data-split>Say hello</h2>
+    <p class="lead" data-fill="0.72">Have a project or an idea to discuss? I would be glad to hear from you.</p>
+    <a class="mail" href="mailto:itsariannejoytingson@gmail.com" data-magnet>itsariannejoytingson@gmail.com</a>
+    <p class="phone"><a href="tel:+639128011089">09128011089</a></p>
   </section>
 </main>
 
-<footer>Designed and developed by Arianne Joy Tingson <span class="sep">|</span> <span id="surprise">Click anywhere to celebrate!</span></footer>
+<footer>All rights reserved | Arianne Joy D. Tingson</footer>
 
+<script src="projects.js"></script>
+<script src="fx.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
