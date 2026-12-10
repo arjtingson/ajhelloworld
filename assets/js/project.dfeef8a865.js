@@ -500,12 +500,13 @@ if (i < 0) {
   p.images.forEach((file, n) => {
     const fig = document.createElement("figure");
     fig.dataset.wipe = "";
+    fig.classList.add("is-loading");
     if (n % 2 === 1) fig.dataset.speed = "0.05";
     const img = new Image();
     img.alt = p.title + " screen " + (n + 1);
     img.loading = "lazy";
     img.onerror = () => { fig.remove(); refresh(); };
-    img.onload = refresh;
+    img.onload = () => { fig.classList.remove("is-loading"); fig.classList.add("is-loaded"); refresh(); };
     img.src = "assets/work/" + file;
     fig.append(img);
     gallery.append(fig);

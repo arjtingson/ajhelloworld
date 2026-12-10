@@ -65,6 +65,41 @@ window.PROJECTS = [
 
   const FX = (window.FX = { reduce, fine, $, $$, lerp, clamp, esc, tasks: [], vel: 0 });
 
+  // Keep image boxes stable and show a shimmer until each image is ready.
+  const prepareImage = img => {
+    if (!(img instanceof HTMLImageElement) || img.dataset.skeletonReady) return;
+    img.dataset.skeletonReady = "1";
+    img.classList.add("skeleton-image");
+    const finish = () => {
+      img.classList.remove("is-failed");
+      img.classList.add("is-loaded");
+      const holder = img.closest(".pc-media, figure, .photo-side");
+      if (holder) holder.classList.add("is-loaded");
+      if (holder) holder.classList.remove("is-loading");
+    };
+    const fail = () => {
+      img.classList.remove("is-loaded");
+      img.classList.add("is-failed");
+      const holder = img.closest(".pc-media, figure, .photo-side");
+      if (holder) holder.classList.remove("is-loading");
+    };
+    img.addEventListener("load", finish, { once: true });
+    img.addEventListener("error", fail, { once: true });
+    if (img.complete) {
+      if (img.naturalWidth > 0) finish();
+      else if (img.currentSrc || img.src) fail();
+    }
+  };
+  document.querySelectorAll("img").forEach(prepareImage);
+  new MutationObserver(records => {
+    records.forEach(record => record.addedNodes.forEach(node => {
+      if (node.nodeType !== 1) return;
+      if (node.matches?.("img")) prepareImage(node);
+      node.querySelectorAll?.("img").forEach(prepareImage);
+    }));
+  }).observe(document.documentElement, { childList: true, subtree: true });
+
+
   let vh = innerHeight;
   let raf = 0;
   let lastY = scrollY;
@@ -633,8 +668,12 @@ PROJECTS.forEach((p, n) => {
 
   grid.append(li);
 
+  const media = $(".pc-media", li);
+  media.classList.add("is-loading");
   const probe = new Image();
   probe.onload = () => {
+    media.classList.remove("is-loading");
+    media.classList.add("is-loaded");
     probe.alt = "";
     if (kind === "mobile") {
       $(".screen", li).replaceChildren(probe);
@@ -644,6 +683,7 @@ PROJECTS.forEach((p, n) => {
       m.append(probe);
     }
   };
+  probe.onerror = () => { media.classList.remove("is-loading"); };
   probe.src = "assets/work/" + p.images[0];
 });
 
